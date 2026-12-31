@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f19">
+<title>A Little Message For You</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#100f19;color:#f7eee9;font-family:Georgia,"Noto Naskh Arabic",serif}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px;position:relative;overflow:hidden;border-bottom:1px solid #ffffff12}
+.scene:before{content:"✦";position:absolute;top:9%;left:12%;color:#d7b9a1;opacity:.55;font-size:20px;animation:twinkle 3s infinite}
+.scene:after{content:"✧";position:absolute;bottom:9%;right:13%;color:#d7b9a1;opacity:.5;font-size:27px;animation:twinkle 4s infinite}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#c9a98f;margin-bottom:28px}
+h2{font-size:clamp(30px,7vw,52px);line-height:1.7;font-weight:400;max-width:760px;margin:0}
+p{font-family:Arial,sans-serif;font-size:16px;line-height:2.2;color:#c9bdba;max-width:560px;margin:20px auto 0}
+.scrollhint{font:11px Arial,sans-serif;color:#b99b89;margin-top:55px;letter-spacing:2px;animation:float 2s infinite}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}.reveal.show{opacity:1;transform:translateY(0)}
+.heart{font-size:38px;color:#dba9a5;margin:25px;animation:beat 1.8s infinite}
+.opening{min-height:100svh;background:radial-gradient(ellipse at 50% 40%,#392632,#100f19 70%)}
+.soft{background:linear-gradient(180deg,#100f19,#211923)}
+.glow{background:radial-gradient(ellipse at 50% 50%,#382532,#100f19 75%)}
+.final{background:radial-gradient(ellipse at center,#39232e 0%,#100f19 70%)}
+button{border:1px solid #b99b89;color:#f7eee9;padding:15px 27px;border-radius:40px;font:14px Arial,sans-serif;margin-top:30px;background:#ffffff08;cursor:pointer}
+button:focus-visible{outline:2px solid #e7c6b2;outline-offset:4px}
+#surpriseText{display:none;color:#e8c5b3}
+footer{text-align:center;padding:24px;color:#a9948d;font:11px Arial,sans-serif;letter-spacing:2px}
+@keyframes float{50%{transform:translateY(9px)}}@keyframes beat{50%{transform:scale(1.16)}}@keyframes twinkle{50%{opacity:1;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<section class="scene opening"><div class="eyebrow reveal">A LITTLE MESSAGE FOR YOU</div><h2 class="reveal">عندي سؤال صغير لك...</h2><div class="heart reveal">♡</div><p class="reveal">مستعد تسمع إجابتي؟</p><div class="scrollhint">اسحب للأسفل ↓</div></section>
+<section class="scene"><div class="eyebrow reveal">01 — A QUESTION</div><h2 class="reveal">هل تعرف قد إيش أنت شخص مميز بالنسبة لي؟</h2><p class="reveal">يمكن السؤال بسيط، لكن إجابته أكبر بكثير من مجرد كلمات.</p><div class="scrollhint">تابع ↓</div></section>
+<section class="scene soft"><div class="eyebrow reveal">02 — THE TRUTH</div><h2 class="reveal">يمكن ما أقولها لك كل يوم...</h2><p class="reveal">لكن وجودك في حياتي من الأشياء اللي أحمد الله عليها. وجودك لحاله يخلّي أشياء كثيرة أجمل.</p><div class="heart reveal">♡</div></section>
+<section class="scene"><div class="eyebrow reveal">03 — LITTLE THINGS</div><h2 class="reveal">أحب تفاصيلك الصغيرة...</h2><p class="reveal">ضحكتك، أسلوبك، كلامك، وحتى الأشياء اللي يمكن أنت ما تنتبه لها. أحبها لأنها منك أنت.</p><div class="scrollhint">باقي شيء... ↓</div></section>
+<section class="scene glow"><div class="eyebrow reveal">04 — ONE WISH</div><h2 class="reveal">ولو سألتني وش أتمنى؟</h2><p class="reveal">أتمنى ما يجي يوم وأنت تحس إنك شخص عادي بالنسبة لي...</p><p class="reveal" style="color:#e7c6b2">لأنك بالنسبة لي شيء ما يتكرر.</p></section>
+<section class="scene final"><div class="eyebrow reveal">05 — FROM MY HEART</div><div class="heart reveal">♥</div><h2 class="reveal">أحبك، أكثر مما تعرف، وأكثر مما أقدر أوصفه بالكلام.</h2><p class="reveal">وهذي مجرد محاولة صغيرة عشان أوصلك جزء من اللي في قلبي.</p><button id="surprise" type="button">اضغط هنا للمفاجأة ♡</button><p id="surpriseText" aria-live="polite">لو عاد فيني الاختيار، باختارك أنت من جديد. ❤️</p></section>
+<footer>MADE WITH LOVE ♡</footer>
+<script>
+(()=>{const els=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('show'));document.getElementById('surprise').addEventListener('click',()=>{const t=document.getElementById('surpriseText');t.style.display='block';t.classList.add('show');document.getElementById('surprise').textContent='❤️'})})();
+</script>
+</body>
+</html>
